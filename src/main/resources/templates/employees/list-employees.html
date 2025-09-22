@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Directory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container">
+
+   <h2> Employee Directory </h2>
+    <hr>
+
+    <!-- Add button -->  <!-- the a is the anchor tag -->
+    <a th:href="@{/employees/showFormForAdd}"
+                class="btn btn-primary btn-sm mb-3">
+        Add Employee
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th> Id </th>
+                <th> Name </th>
+                <th> Email </th>
+                <th> Action </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="emp : ${employees}">
+                <td th:text="${emp.getId()}"> </td>
+                <td th:text="${emp.getName()}"> </td>
+                <td th:text="${emp.getEmail()}"> </td>
+                <td>
+                    <a th:href="@{/employees/showFormForUpdate(employeeId = ${emp.id})}"
+                       class="btn btn-primary btn-sm">
+                        Update
+                    </a>
+                    <a th:href="@{/employees/delete(employeeId=${emp.id})}"
+                        class="btn btn-danger btn-sm"
+                        onclick="if (!(confirm('Are you sure you want to delete this employee?'))) return false">   <!--Syntax confusing -->
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+</div>
+</body>
+</html>
